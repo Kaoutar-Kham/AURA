@@ -18,6 +18,8 @@ export function initHero() {
         overflow-x: hidden;
         background-color: #25211D;
         font-family: 'Jost', sans-serif;
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
       }
 
       #app {

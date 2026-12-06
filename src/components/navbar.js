@@ -5,6 +5,7 @@ export function renderNavbar() {
     style.textContent = `
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 80px;
       }
 
       .nav {
@@ -207,7 +208,7 @@ export function renderNavbar() {
       <a href="#hero" class="logo">AURA</a>
 
       <nav class="links" id="nav-links" aria-label="Primary navigation">
-        <a href="#about">Concept</a>
+        <a href="#hero">Concept</a>
         <a href="#programs">Programs</a>
         <a href="#trainers">Trainers</a>
         <a href="#gallery">Gallery</a>
@@ -253,25 +254,18 @@ export function initNavbar() {
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
 
-  if (burger && linksContainer) {
-    const closeMenu = () => {
-      burger.classList.remove("open");
-      linksContainer.classList.remove("open");
-      burger.setAttribute("aria-expanded", "false");
-    };
+  const closeMenu = () => {
+    if (!burger || !linksContainer) return;
+    burger.classList.remove("open");
+    linksContainer.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  };
 
+  if (burger && linksContainer) {
     burger.addEventListener("click", () => {
       const isOpen = linksContainer.classList.toggle("open");
       burger.classList.toggle("open", isOpen);
       burger.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navAnchors.forEach((link) => {
-      link.addEventListener("click", () => {
-        navAnchors.forEach((a) => a.classList.remove("active"));
-        link.classList.add("active");
-        closeMenu();
-      });
     });
 
     document.addEventListener("keydown", (e) => {
@@ -280,4 +274,23 @@ export function initNavbar() {
       }
     });
   }
+
+  navAnchors.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      if (href && href.startsWith("#")) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const navHeight = navbar.offsetHeight || 80;
+          const top =
+            target.getBoundingClientRect().top + window.scrollY - navHeight;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+      }
+      navAnchors.forEach((a) => a.classList.remove("active"));
+      link.classList.add("active");
+      closeMenu();
+    });
+  });
 }

@@ -2,7 +2,7 @@ import "./styles/main.css";
 
 import { renderNavbar, initNavbar } from "./components/navbar.js";
 import { renderHero, initHero } from "./sections/hero.js";
-
+import { renderPrograms, initPrograms } from "./sections/programs.js";
 
 const app = document.querySelector("#app");
 
@@ -11,9 +11,11 @@ if (app) {
     ${renderNavbar()}
     <main>
       ${renderHero()}
+      ${renderPrograms()}
     </main>
   `;
 
   initNavbar();
   initHero();
+  initPrograms();
 }
