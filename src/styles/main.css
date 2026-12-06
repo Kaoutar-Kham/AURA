@@ -1,0 +1,180 @@
+/* ================= HERO SECTION ================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 7rem 5% 5rem;
+  overflow: hidden;
+  background-color: var(--bg-main);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  will-change: transform;
+}
+
+@keyframes auraKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(37, 33, 29, 0.86) 0%,
+    rgba(37, 33, 29, 0.58) 55%,
+    rgba(37, 33, 29, 0.35) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+}
+
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s ease var(--reveal-delay, 0s),
+    transform 0.7s ease var(--reveal-delay, 0s);
+}
+
+.hero-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+  margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--bg-light);
+  max-width: 540px;
+  margin-bottom: 2.2rem;
+}
+
+/* Bouton Hero b7al bouton Navbar */
+.hero .btn-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #CE6952;
+  color: #F5EEE7;
+  padding: 0.68rem 1.45rem;
+  border-radius: 4px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
+    background-color 0.25s ease;
+}
+
+.hero .btn-book.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero .btn-book:hover {
+  background-color: #895637;
+  transform: scale(1) translateY(-1px);
+}
+
+/* Indicateurs barre dorée / warm sand */
+.hero-indicators {
+  position: absolute;
+  left: 5%;
+  bottom: 2.4rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-indicator {
+  position: relative;
+  width: 54px;
+  height: 3px;
+  background-color: rgba(245, 238, 231, 0.25);
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-indicator-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #C5A28E, #E6C280);
+}
+
+@keyframes auraProgressFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 6.5rem;
+  }
+
+  .hero-indicator {
+    width: 38px;
+  }
+}
