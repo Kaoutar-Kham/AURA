@@ -2,6 +2,7 @@
 
 const AURA_PROGRAMS = [
   {
+    slug: "strength-lab",
     title: "Strength Lab",
     description:
       "Progressive strength training guided by expert coaches. Master your technique with premium barbells, dumbbells, and racks.",
@@ -11,6 +12,7 @@ const AURA_PROGRAMS = [
     delay: "0s",
   },
   {
+    slug: "sculpt-tone",
     title: "Sculpt & Tone",
     description:
       "Targeted sessions to define and refine your body with control, rhythm, and precision.",
@@ -20,6 +22,7 @@ const AURA_PROGRAMS = [
     delay: "0.15s",
   },
   {
+    slug: "mobility-restore",
     title: "Mobility & Restore",
     description:
       "Deep stretching, breathwork, and active recovery to release tension and restore your balance.",
@@ -29,6 +32,7 @@ const AURA_PROGRAMS = [
     delay: "0.3s",
   },
   {
+    slug: "pilates-reformer",
     title: "Pilates Reformer",
     description:
       "Build core strength, posture, and flexibility in small, intimate classes.",
@@ -38,6 +42,7 @@ const AURA_PROGRAMS = [
     delay: "0s",
   },
   {
+    slug: "private-coaching",
     title: "Private Coaching",
     description:
       "A fully personalized one-to-one program built around your goals, your pace, and your schedule.",
@@ -47,6 +52,7 @@ const AURA_PROGRAMS = [
     delay: "0.15s",
   },
   {
+    slug: "executive-express",
     title: "Executive Express",
     description:
       "A focused, high-intensity 30-minute session for busy schedules, with no compromise on results.",
@@ -238,6 +244,13 @@ function injectAuraProgramsStyles() {
       align-self: flex-start;
     }
 
+    #programs .link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
     #programs .link span {
       display: inline-block;
       transition: transform 0.5s ease;
@@ -367,6 +380,7 @@ function escapeHtml(value) {
 function renderCardMarkup(program) {
   if (!program || typeof program !== "object") return "";
 
+  const slug = program.slug || "";
   const title = program.title || "Signature Program";
   const description = program.description || "";
   const meta = program.meta || "";
@@ -383,7 +397,7 @@ function renderCardMarkup(program) {
         <h3>${escapeHtml(title)}</h3>
         <p>${escapeHtml(description)}</p>
         <div class="meta">${escapeHtml(meta)}</div>
-        <a href="#contact" class="link" data-program="${escapeHtml(title)}">
+        <a href="/program.html?p=${encodeURIComponent(slug)}" class="link" data-program="${escapeHtml(title)}">
           Discover <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -458,6 +472,7 @@ export function initPrograms(options = {}) {
 
       if (typeof options.onSelectProgram === "function") {
         event.preventDefault();
+        event.stopImmediatePropagation();
         options.onSelectProgram(selected || { title: programTitle });
         return;
       }
@@ -468,6 +483,24 @@ export function initPrograms(options = {}) {
           bubbles: true,
         }),
       );
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const url = link.getAttribute("href");
+      let fade = document.querySelector(".page-fade");
+      if (!fade) {
+        fade = document.createElement("div");
+        fade.className = "page-fade";
+        fade.style.cssText =
+          "position:fixed;inset:0;background:#0B0B0B;z-index:9999;opacity:0;pointer-events:none;transition:opacity .6s ease;";
+        document.body.appendChild(fade);
+      }
+      requestAnimationFrame(() => {
+        fade.style.opacity = "1";
+      });
+      setTimeout(() => {
+        window.location.href = url;
+      }, 600);
     });
   });
 }

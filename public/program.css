@@ -1,0 +1,339 @@
+:root {
+  --black: #0b0b0b;
+  --espresso: #110f0d;
+  --card: #25211d;
+  --gold: #e6c280;
+  --gold-deep: #c9a227;
+  --sand: #c5a28e;
+  --cream: #f5eee7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: "Jost", sans-serif;
+  overflow-x: hidden;
+}
+
+.page-fade {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.page-fade.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 6%;
+}
+
+.logo {
+  font-family: "Jost", sans-serif;
+  letter-spacing: 0.3em;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.back {
+  color: var(--gold);
+  text-decoration: none;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: letter-spacing 0.5s ease;
+}
+
+.back:hover {
+  letter-spacing: 0.25em;
+}
+
+.detail-hero {
+  position: relative;
+  height: 75vh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.detail-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: sepia(0.2) brightness(0.55);
+  animation: zoomOut 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.detail-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--black) 5%, transparent 70%);
+}
+
+.detail-hero__txt {
+  position: relative;
+  z-index: 2;
+  padding: 0 6% 70px;
+  max-width: 900px;
+}
+
+.label {
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--sand);
+}
+
+.detail-hero h1 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: clamp(38px, 6vw, 72px);
+  margin: 14px 0;
+  animation: fadeUp 1.2s ease 0.3s both;
+}
+
+.detail-hero p {
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+  animation: fadeUp 1.2s ease 0.5s both;
+}
+
+@keyframes zoomOut {
+  from {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 70px;
+  padding: 90px 6% 120px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.detail h2 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.detail h2 em {
+  font-family: "Jost", sans-serif;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.detail h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin: 44px 0 16px;
+}
+
+.detail p {
+  color: rgba(245, 238, 231, 0.75);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.flow {
+  list-style: none;
+  counter-reset: s;
+}
+
+.flow li {
+  counter-increment: s;
+  position: relative;
+  padding: 16px 0 16px 56px;
+  border-bottom: 1px solid var(--card);
+  color: rgba(245, 238, 231, 0.8);
+  transition: padding 0.5s ease, color 0.5s ease;
+}
+
+.flow li::before {
+  content: "0" counter(s);
+  position: absolute;
+  left: 0;
+  color: var(--gold-deep);
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+}
+
+.flow li:hover {
+  padding-left: 68px;
+  color: var(--cream);
+}
+
+.detail__side {
+  background: var(--espresso);
+  border: 1px solid var(--card);
+  padding: 36px;
+  align-self: start;
+  position: sticky;
+  top: 40px;
+  transition: border-color 0.6s ease;
+}
+
+.detail__side:hover {
+  border-color: var(--gold-deep);
+}
+
+.detail__side h3 {
+  margin-top: 0;
+}
+
+.facts {
+  list-style: none;
+  margin-bottom: 24px;
+}
+
+.facts li {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--card);
+  font-size: 15px;
+  color: var(--cream);
+}
+
+.facts li span {
+  color: var(--sand);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+
+.note {
+  font-size: 14px !important;
+  margin-bottom: 26px;
+}
+
+.btn {
+  display: block;
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  padding: 16px;
+  text-decoration: none;
+  margin-bottom: 12px;
+  transition: all 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--gold {
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold), var(--sand));
+}
+
+.btn--gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.9s ease;
+}
+
+.btn--gold:hover::after {
+  left: 140%;
+}
+
+.btn--ghost {
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.btn--ghost:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 1s ease var(--d, 0s),
+    transform 1s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d, 0s);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .detail {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .detail__side {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .detail-hero img,
+  .detail-hero h1,
+  .detail-hero p {
+    animation: none;
+  }
+}

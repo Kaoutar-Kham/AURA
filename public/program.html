@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA | Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0B0B0B;--espresso:#110F0D;--card:#25211D;--gold:#E6C280;--gold-deep:#C9A227;--sand:#C5A28E;--cream:#F5EEE7}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--black);color:var(--cream);font-family:'Jost',sans-serif;min-height:100vh}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:30px 6%}
+.logo{letter-spacing:.3em;color:var(--cream);text-decoration:none;font-size:20px}
+.back{color:var(--gold);text-decoration:none;font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.detail-hero{position:relative;height:75vh;overflow:hidden;display:flex;align-items:flex-end;background:var(--espresso)}
+.detail-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.2) brightness(.55);animation:zoomOut 2.2s cubic-bezier(.22,.61,.36,1) forwards}
+.detail-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--black) 5%,transparent 70%)}
+.detail-hero__txt{position:relative;z-index:2;padding:0 6% 70px;max-width:900px}
+.label{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.3em;color:var(--sand)}
+.detail-hero h1{font-family:'Montserrat',sans-serif;font-weight:500;font-size:clamp(38px,6vw,72px);margin:14px 0;animation:fadeUp 1.2s ease .3s both}
+.detail-hero p{font-style:italic;font-size:22px;color:var(--gold);animation:fadeUp 1.2s ease .5s both}
+@keyframes zoomOut{from{transform:scale(1.15)}to{transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.detail{display:grid;grid-template-columns:2fr 1fr;gap:70px;padding:90px 6% 120px;max-width:1300px;margin:0 auto}
+.detail h2{font-family:'Montserrat',sans-serif;font-weight:500;font-size:36px;margin-bottom:20px}
+.detail h2 em{color:var(--gold)}
+.detail h3{font-family:'Montserrat',sans-serif;font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--sand);margin:44px 0 16px}
+.detail p{color:rgba(245,238,231,.75);font-size:17px;line-height:1.8}
+.flow{list-style:none;counter-reset:s}
+.flow li{counter-increment:s;position:relative;padding:16px 0 16px 56px;border-bottom:1px solid var(--card);color:rgba(245,238,231,.8);transition:padding .5s,color .5s}
+.flow li::before{content:"0" counter(s);position:absolute;left:0;color:var(--gold-deep);font-family:'Montserrat',sans-serif;font-size:14px}
+.flow li:hover{padding-left:68px;color:var(--cream)}
+.detail__side{background:var(--espresso);border:1px solid var(--card);padding:36px;align-self:start;position:sticky;top:40px;transition:border-color .6s}
+.detail__side:hover{border-color:var(--gold-deep)}
+.detail__side h3{margin-top:0}
+.facts{list-style:none;margin-bottom:24px}
+.facts li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--card);font-size:15px}
+.facts li span{color:var(--sand);text-transform:uppercase;font-size:12px;letter-spacing:.15em}
+.note{font-size:14px!important;margin-bottom:26px}
+.btn{display:block;text-align:center;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.15em;padding:16px;text-decoration:none;margin-bottom:12px;transition:all .5s ease}
+.btn--gold{color:var(--black);background:linear-gradient(135deg,var(--gold),var(--sand))}
+.btn--gold:hover{box-shadow:0 10px 30px rgba(230,194,128,.3)}
+.btn--ghost{color:var(--gold);border:1px solid var(--gold)}
+.btn--ghost:hover{background:var(--gold);color:var(--black)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease var(--d,0s),transform 1s cubic-bezier(.22,.61,.36,1) var(--d,0s)}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.detail{grid-template-columns:1fr;gap:50px}.detail__side{position:static}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="logo">AURA</a>
+  <a href="/#programs" class="back">← Back to programs</a>
+</header>
+
+<section class="detail-hero">
+  <img id="heroImg" alt="">
+  <div class="detail-hero__txt">
+    <span class="label" id="num"></span>
+    <h1 id="title">Loading…</h1>
+    <p id="tagline"></p>
+  </div>
+</section>
+
+<section class="detail">
+  <div class="reveal">
+    <h2>About this <em>program</em></h2>
+    <p id="desc"></p>
+    <h3>Session flow</h3>
+    <ul class="flow" id="flow"></ul>
+    <h3>Who it's for</h3>
+    <p id="who"></p>
+  </div>
+  <aside class="detail__side reveal" style="--d:.2s">
+    <h3>Details</h3>
+    <ul class="facts" id="facts"></ul>
+    <p class="note">Bring a towel and arrive 10 minutes early.</p>
+    <a href="/#contact" class="btn btn--gold">BOOK THIS PROGRAM</a>
+    <a href="/#programs" class="btn btn--ghost">BACK TO PROGRAMS</a>
+  </aside>
+</section>
+
+<script>
+const programs = {
+  "strength-lab": {title:"Strength Lab",img:"images/01-strength-lab.png",tagline:"Build real strength, the right way.",desc:"A coached strength program focused on proper technique and progressive overload. You train with premium barbells, dumbbells, and racks in a calm, focused space.",flow:["Warm-up and activation (10 min)","Main lifts with coach guidance (35 min)","Accessory work (10 min)","Cool-down (5 min)"],who:"Beginners who want a safe start, and experienced lifters who want to refine form and progress.",facts:[["Duration","60 min"],["Level","All levels"],["Group","Max 8"]]},
+  "sculpt-tone": {title:"Sculpt & Tone",img:"images/02-sculpt-tone.png",tagline:"Define your body with precision.",desc:"Targeted sessions that combine controlled resistance work and tempo training to shape and tone every muscle group.",flow:["Mobility warm-up (8 min)","Upper or lower body circuit (30 min)","Core finisher (7 min)"],who:"Members who want visible definition and have a base level of fitness.",facts:[["Duration","45 min"],["Level","Intermediate"],["Group","Max 10"]]},
+  "mobility-restore": {title:"Mobility & Restore",img:"images/03-mobility-restore.png",tagline:"Move freely. Recover fully.",desc:"A restorative session of deep stretching, breathwork, and active recovery that releases tension and improves range of motion.",flow:["Breathwork and grounding (10 min)","Guided mobility flow (25 min)","Deep stretching (10 min)","Relaxation (5 min)"],who:"Everyone, especially after heavy training weeks or long desk days.",facts:[["Duration","50 min"],["Level","All levels"],["Group","Max 12"]]},
+  "pilates-reformer": {title:"Pilates Reformer",img:"images/04-pilates-reformer.png",tagline:"Strength from the core.",desc:"Small-group reformer classes that build core strength, posture, and flexibility with smooth, controlled movements.",flow:["Core activation (10 min)","Full-body reformer sequence (35 min)","Stretch and release (10 min)"],who:"Anyone seeking better posture, stability, and low-impact strength.",facts:[["Duration","55 min"],["Level","All levels"],["Group","Max 6"]]},
+  "private-coaching": {title:"Private Coaching",img:"images/05-private-coaching.png",tagline:"A program built around you.",desc:"Full one-to-one coaching with a personalized plan based on your goals, pace, and schedule. Your coach tracks your progress and adjusts every session.",flow:["Initial assessment and goal setting","Custom training plan","Regular progress reviews"],who:"Members with a specific goal (fat loss, strength, rehab, performance) or a very busy schedule.",facts:[["Duration","Flexible"],["Format","1:1"],["Booking","By appointment"]]},
+  "executive-express": {title:"Executive Express",img:"images/06-executive-express.png",tagline:"Maximum results, minimum time.",desc:"A focused high-intensity session designed for busy schedules, combining strength and conditioning with no wasted minutes.",flow:["Quick activation (5 min)","High-intensity circuit (20 min)","Cool-down (5 min)"],who:"Professionals who want efficient, demanding training.",facts:[["Duration","30 min"],["Level","All levels"],["Group","Max 8"]]}
+};
+
+const $ = id => document.getElementById(id);
+const key = new URLSearchParams(location.search).get('p');
+const p = programs[key] || programs["strength-lab"];
+
+document.title = "AURA | " + p.title;
+$('heroImg').src = p.img;
+$('heroImg').alt = p.title;
+$('num').textContent = p.num ? p.num + " / PROGRAM" : "PROGRAM";
+$('title').textContent = p.title;
+$('tagline').textContent = p.tagline;
+$('desc').textContent = p.desc;
+$('who').textContent = p.who;
+$('flow').innerHTML = p.flow.map(s => `<li>${s}</li>`).join('');
+$('facts').innerHTML = p.facts.map(f => `<li><span>${f[0]}</span>${f[1]}</li>`).join('');
+
+const targets = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  }), { threshold: 0.1 });
+  targets.forEach(el => io.observe(el));
+}
+setTimeout(() => targets.forEach(el => el.classList.add('visible')), 1500);
+</script>
+</body>
+</html>
