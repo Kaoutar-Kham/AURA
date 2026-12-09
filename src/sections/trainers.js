@@ -352,7 +352,7 @@ export function renderTrainers(trainers) {
         <div class="trainers__foot reveal">
           <p>Not sure who fits you best? We'll match you with the right coach.</p>
           <div class="btns">
-            <a href="#booking" class="btn btn--gold">BOOK A SESSION</a>
+            <a href="#contact" class="btn btn--gold" data-book>BOOK A SESSION</a>
             <a href="#programs" class="btn btn--ghost">VIEW PROGRAMS</a>
           </div>
         </div>
@@ -368,26 +368,39 @@ export function initTrainers() {
 
   injectAuraTrainersStyles();
 
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const targets = section.querySelectorAll(".reveal");
-  if (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    !("IntersectionObserver" in window)
-  ) {
+  if (reduce || !("IntersectionObserver" in window)) {
     targets.forEach((el) => el.classList.add("visible"));
-    return;
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 },
+    );
+
+    targets.forEach((el) => observer.observe(el));
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15 },
-  );
+  const bookSessionBtn = section.querySelector("[data-book]");
+  bookSessionBtn?.addEventListener("click", (e) => {
+    const contactSection = document.getElementById("contact");
+    if (!contactSection) return;
 
-  targets.forEach((el) => observer.observe(el));
+    e.preventDefault();
+    const navbar = document.getElementById("navbar");
+    const navHeight = navbar ? navbar.offsetHeight || 80 : 80;
+    const top =
+      contactSection.getBoundingClientRect().top + window.scrollY - navHeight;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: reduce ? "auto" : "smooth",
+    });
+  });
 }

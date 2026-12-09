@@ -216,7 +216,7 @@ export function renderNavbar() {
         <a href="#contact">Contact</a>
       </nav>
 
-      <a href="#booking" class="nav-cta"><span>Book a Session</span></a>
+      <a href="#contact" class="nav-cta" data-book><span>Book a Session</span></a>
 
       <button
         type="button"
@@ -240,6 +240,7 @@ export function initNavbar() {
   const navAnchors = linksContainer
     ? Array.from(linksContainer.querySelectorAll("a"))
     : [];
+  const ctaLink = navbar ? navbar.querySelector(".nav-cta") : null;
 
   if (!navbar) return;
 
@@ -275,22 +276,30 @@ export function initNavbar() {
     });
   }
 
+  const scrollToHash = (href, e) => {
+    if (href && href.startsWith("#")) {
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const navHeight = navbar.offsetHeight || 80;
+        const top =
+          target.getBoundingClientRect().top + window.scrollY - navHeight;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+    }
+  };
+
   navAnchors.forEach((link) => {
     link.addEventListener("click", (e) => {
-      const href = link.getAttribute("href");
-      if (href && href.startsWith("#")) {
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          const navHeight = navbar.offsetHeight || 80;
-          const top =
-            target.getBoundingClientRect().top + window.scrollY - navHeight;
-          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-        }
-      }
+      scrollToHash(link.getAttribute("href"), e);
       navAnchors.forEach((a) => a.classList.remove("active"));
       link.classList.add("active");
       closeMenu();
     });
+  });
+
+  ctaLink?.addEventListener("click", (e) => {
+    scrollToHash(ctaLink.getAttribute("href"), e);
+    closeMenu();
   });
 }

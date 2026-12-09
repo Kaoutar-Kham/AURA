@@ -338,7 +338,8 @@ export function initHero() {
 
       <div class="aura-hero-actions">
         <a
-          href="#booking"
+          href="#contact"
+          data-book
           data-nav-link
           class="aura-shine-btn"
         >

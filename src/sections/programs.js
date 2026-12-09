@@ -426,7 +426,7 @@ export function renderPrograms(programs) {
         <div class="programs__foot reveal">
           <p>Not sure where to begin? Our coaches will guide you to the right program.</p>
           <div class="btns">
-            <a href="#contact" class="btn btn--gold">BOOK A SESSION</a>
+            <a href="#contact" class="btn btn--gold" data-book>BOOK A SESSION</a>
             <a href="#programs" class="btn btn--ghost">VIEW ALL PROGRAMS</a>
           </div>
         </div>
@@ -441,11 +441,9 @@ export function initPrograms(options = {}) {
 
   injectAuraProgramsStyles();
 
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealTargets = section.querySelectorAll(".reveal");
-  if (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    !("IntersectionObserver" in window)
-  ) {
+  if (reduce || !("IntersectionObserver" in window)) {
     revealTargets.forEach((el) => el.classList.add("visible"));
   } else {
     const observer = new IntersectionObserver(
@@ -462,6 +460,22 @@ export function initPrograms(options = {}) {
 
     revealTargets.forEach((el) => observer.observe(el));
   }
+
+  const bookSessionBtn = section.querySelector("[data-book]");
+  bookSessionBtn?.addEventListener("click", (e) => {
+    const contactSection = document.getElementById("contact");
+    if (!contactSection) return;
+
+    e.preventDefault();
+    const navbar = document.getElementById("navbar");
+    const navHeight = navbar ? navbar.offsetHeight || 80 : 80;
+    const top =
+      contactSection.getBoundingClientRect().top + window.scrollY - navHeight;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: reduce ? "auto" : "smooth",
+    });
+  });
 
   section.querySelectorAll(".link[data-program]").forEach((link) => {
     link.addEventListener("click", (event) => {
