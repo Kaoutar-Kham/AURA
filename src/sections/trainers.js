@@ -1,41 +1,7 @@
 // src/sections/trainers.js
+import { AURA_TRAINERS } from "../data/trainers.js";
 
-const AURA_TRAINERS = [
-  {
-    slug: "yassine-alaoui",
-    name: "Yassine Alaoui",
-    role: "Head Strength Coach",
-    specialty: "Strength & Conditioning",
-    bio: "Ten years of coaching experience. Yassine helps members build lasting strength with a focus on technique and safe progression.",
-    credentials: "NSCA-CSCS · 10 yrs experience",
-    image: "images/Yassine Alaoui.png",
-    alt: "Yassine Alaoui, head strength coach, in a dark studio",
-    delay: "0s",
-  },
-  {
-    slug: "salma-bennani",
-    name: "Salma Bennani",
-    role: "Pilates & Mobility Coach",
-    specialty: "Pilates Reformer · Mobility",
-    bio: "Salma blends controlled movement and breathwork to improve posture, flexibility, and core stability.",
-    credentials: "STOTT Pilates · 8 yrs experience",
-    image: "images/Salma Bennani.png",
-    alt: "Salma Bennani, Pilates and mobility coach, in warm studio light",
-    delay: "0.15s",
-  },
-  {
-    slug: "lina-cherkaoui",
-    name: "Lina Cherkaoui",
-    role: "Private Coach",
-    specialty: "Private Coaching · Executive Express",
-    bio: "Lina builds fully personalized programs around your goals, lifestyle, and pace, with consistent follow-up.",
-    credentials: "Precision Nutrition L1 · 9 yrs experience",
-    image: "images/Lina Cherkaoui.png",
-    alt: "Lina Cherkaoui, private coach, in a moody studio",
-    delay: "0.3s",
-  },
-];
-
+// Inject section styles once into document head
 function injectAuraTrainersStyles() {
   if (document.getElementById("aura-trainers-styles")) return;
 
@@ -255,25 +221,6 @@ function injectAuraTrainersStyles() {
       border-top: 1px solid var(--card);
     }
 
-    #trainers .link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 18px;
-      color: var(--cream);
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      transition: color 0.4s ease;
-      align-self: flex-start;
-    }
-
-    #trainers .link span { display: inline-block; transition: transform 0.5s ease; }
-    #trainers .card:hover .link { color: var(--gold); }
-    #trainers .card:hover .link span { transform: translateX(8px); }
-
     #trainers .trainers__foot { text-align: center; margin-top: 80px; }
 
     #trainers .trainers__foot p {
@@ -340,12 +287,13 @@ function injectAuraTrainersStyles() {
     @media (prefers-reduced-motion: reduce) {
       #trainers .reveal { opacity: 1; transform: none; transition: none; }
       #trainers .card__img img { clip-path: none; transition: none; }
-      #trainers .card, #trainers .bio, #trainers .link span, #trainers .btn { transition: none; }
+      #trainers .card, #trainers .bio, #trainers .btn { transition: none; }
     }
   `;
   document.head.appendChild(style);
 }
 
+// Escape dynamic strings before injecting into HTML markup
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -354,6 +302,7 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
+// Build markup for a single trainer card without inline booking links
 function renderTrainerCard(t) {
   if (!t || typeof t !== "object") return "";
   const delay = t.delay || "0s";
@@ -370,14 +319,12 @@ function renderTrainerCard(t) {
         <div class="specialty">${escapeHtml(t.specialty)}</div>
         <p class="bio">${escapeHtml(t.bio)}</p>
         <div class="creds">${escapeHtml(t.credentials)}</div>
-        <a href="#contact" class="link" data-trainer="${escapeHtml(t.slug)}">
-          Book with ${escapeHtml(String(t.name).split(" ")[0])} <span aria-hidden="true">→</span>
-        </a>
       </div>
     </article>
   `;
 }
 
+// Render the full trainers section HTML
 export function renderTrainers(trainers) {
   const list =
     Array.isArray(trainers) && trainers.length ? trainers : AURA_TRAINERS;
@@ -405,7 +352,7 @@ export function renderTrainers(trainers) {
         <div class="trainers__foot reveal">
           <p>Not sure who fits you best? We'll match you with the right coach.</p>
           <div class="btns">
-            <a href="#contact" class="btn btn--gold">BOOK A SESSION</a>
+            <a href="#booking" class="btn btn--gold">BOOK A SESSION</a>
             <a href="#programs" class="btn btn--ghost">VIEW PROGRAMS</a>
           </div>
         </div>
@@ -414,6 +361,7 @@ export function renderTrainers(trainers) {
   `;
 }
 
+// Initialize scroll reveal animations for the trainers section
 export function initTrainers() {
   const section = document.getElementById("trainers");
   if (!section) return;
