@@ -1,0 +1,47 @@
+export const AURA_PRICING = [
+  {
+    id: "essential",
+    name: "Essential",
+    tagline: "Access and classes",
+    monthly: 690,
+    quarterly: 1860,
+    features: [
+      "Access 07:00 – 21:00",
+      "8 classes per month",
+      "Locker and towel service",
+    ],
+    cta: "BOOK A VISIT",
+    featured: false,
+  },
+  {
+    id: "signature",
+    name: "Signature",
+    tagline: "The complete AURA experience",
+    monthly: 1490,
+    quarterly: 3990,
+    features: [
+      "Full access, Mon – Sat",
+      "Unlimited classes",
+      "2 private coaching sessions",
+      "Recovery lounge",
+    ],
+    cta: "BOOK A VISIT",
+    featured: true,
+    badge: "MOST POPULAR",
+  },
+  {
+    id: "private",
+    name: "Private",
+    tagline: "One-to-one coaching",
+    monthly: 3900,
+    quarterly: 10500,
+    features: [
+      "Full access with priority booking",
+      "8 private coaching sessions",
+      "Personal program and follow-up",
+      "Recovery lounge, priority",
+    ],
+    cta: "REQUEST A CALL",
+    featured: false,
+  },
+];
