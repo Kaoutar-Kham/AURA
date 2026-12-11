@@ -221,6 +221,9 @@ function getFooterCssText() {
     }
 
     #footer.aura-footer .aura-top-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: transparent !important;
       border: 1px solid rgba(230, 194, 128, 0.4) !important;
       color: #E6C280 !important;
@@ -230,6 +233,7 @@ function getFooterCssText() {
       font-weight: 600 !important;
       letter-spacing: 0.18em !important;
       text-transform: uppercase !important;
+      text-decoration: none !important;
       cursor: pointer;
       transition: background 0.3s ease, color 0.3s ease;
     }
@@ -270,6 +274,24 @@ function injectAuraFooterStyles() {
   style.id = "aura-footer-styles";
   style.textContent = getFooterCssText();
   document.head.appendChild(style);
+}
+
+function goToHero() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.getElementById("hero");
+
+  if (hero) {
+    hero.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "start",
+    });
+    return;
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: reduce ? "auto" : "smooth",
+  });
 }
 
 export function renderFooter(info = {}) {
@@ -334,7 +356,7 @@ export function renderFooter(info = {}) {
 
         <div class="aura-footer__bottom">
           <span>© ${year} AURA · Agadir, Morocco</span>
-          <button type="button" class="aura-top-btn" id="auraBackToTop">Back to top ↑</button>
+          <a href="#hero" class="aura-top-btn" id="auraBackToTop" role="button">Back to top ↑</a>
         </div>
       </div>
     </footer>
@@ -348,13 +370,11 @@ export function initFooter() {
   injectAuraFooterStyles();
 
   const topBtn = footer.querySelector("#auraBackToTop");
-  topBtn?.addEventListener("click", () => {
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    window.scrollTo({
-      top: 0,
-      behavior: reduce ? "auto" : "smooth",
+  if (topBtn && !topBtn.dataset.topBound) {
+    topBtn.dataset.topBound = "1";
+    topBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      goToHero();
     });
-  });
+  }
 }
