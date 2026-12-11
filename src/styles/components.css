@@ -16,6 +16,7 @@
 }
 
 html {
+  font-size: 16px;
   scroll-behavior: smooth;
 }
 
@@ -23,8 +24,10 @@ body {
   background-color: var(--bg-main);
   color: var(--text-light);
   font-family: var(--font-nav);
+  font-size: 1rem;
+  line-height: 1.5;
   overflow-x: hidden;
-  min-height: 200vh;
+  min-height: 100vh;
 }
 
 /* ================= NAVBAR ================= */
@@ -34,7 +37,7 @@ body {
   left: 0;
   width: 100%;
   z-index: 1000;
-  padding: 1.35rem 5%;
+  padding: 1rem 5%;
   font-family: var(--font-nav);
   background-color: transparent;
   border-bottom: 1px solid transparent;
@@ -48,23 +51,23 @@ body {
 .navbar.scrolled {
   background-color: rgba(37, 33, 29, 0.95);
   backdrop-filter: blur(10px);
-  padding: 0.95rem 5%;
+  padding: 0.78rem 5%;
   border-bottom: 1px solid rgba(197, 162, 142, 0.2);
 }
 
 .nav-container {
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .nav-logo {
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   color: var(--text-light);
   text-decoration: none;
   transition: color 0.25s ease;
@@ -77,14 +80,14 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.65rem;
 }
 
 .nav-links a {
   position: relative;
   color: var(--text-light);
   text-decoration: none;
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -95,7 +98,7 @@ body {
   content: '';
   position: absolute;
   left: 0;
-  bottom: -6px;
+  bottom: -5px;
   width: 0;
   height: 1.5px;
   background-color: var(--accent-primary);
@@ -113,15 +116,15 @@ body {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
 .btn-book {
   background-color: var(--accent-primary);
   color: var(--text-light);
-  padding: 0.68rem 1.45rem;
+  padding: 0.55rem 1.15rem;
   border-radius: 4px;
-  font-size: 0.84rem;
+  font-size: 0.76rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -139,8 +142,8 @@ body {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 26px;
-  height: 18px;
+  width: 24px;
+  height: 16px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -167,14 +170,14 @@ body {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 78%;
-    max-width: 320px;
+    width: 75%;
+    max-width: 300px;
     height: 100vh;
     background-color: var(--bg-secondary);
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 2rem;
+    gap: 1.75rem;
     border-left: 1px solid rgba(197, 162, 142, 0.25);
     transition: right 0.35s ease;
   }
@@ -184,11 +187,11 @@ body {
   }
 
   .nav-links a {
-    font-size: 1rem;
+    font-size: 0.92rem;
   }
 
   .menu-toggle.open span:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
+    transform: translateY(7px) rotate(45deg);
   }
 
   .menu-toggle.open span:nth-child(2) {
@@ -196,18 +199,22 @@ body {
   }
 
   .menu-toggle.open span:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
+    transform: translateY(-7px) rotate(-45deg);
   }
 }
 
 @media (max-width: 480px) {
+  .navbar {
+    padding: 0.85rem 4.5%;
+  }
+
   .nav-logo {
-    font-size: 1.4rem;
-    letter-spacing: 0.18em;
+    font-size: 1.18rem;
+    letter-spacing: 0.16em;
   }
 
   .btn-book {
-    padding: 0.55rem 1rem;
-    font-size: 0.78rem;
+    padding: 0.48rem 0.85rem;
+    font-size: 0.72rem;
   }
 }
