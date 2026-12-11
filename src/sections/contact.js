@@ -52,6 +52,13 @@ function injectAuraContactStyles() {
   const style = document.createElement("style");
   style.id = "aura-contact-styles";
   style.textContent = `
+    #contact.contact,
+    #contact.contact *,
+    #contact.contact *::before,
+    #contact.contact *::after {
+      box-sizing: border-box;
+    }
+
     #contact.contact {
       --black: #0B0B0B;
       --espresso: #110F0D;
@@ -65,7 +72,7 @@ function injectAuraContactStyles() {
       position: relative;
       overflow-x: clip;
       background: linear-gradient(180deg, var(--black) 0%, var(--espresso) 50%, var(--black) 100%);
-      padding: 110px 6%;
+      padding: 96px 6%;
       color: var(--cream);
       font-family: 'Jost', sans-serif;
       border-top: 1px solid var(--card);
@@ -93,15 +100,19 @@ function injectAuraContactStyles() {
     #contact .contact__inner {
       position: relative;
       z-index: 1;
-      max-width: 1200px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
     #contact .contact__grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 52px;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
       align-items: start;
+    }
+
+    #contact .contact__grid > * {
+      min-width: 0;
     }
 
     #contact .contact__left {
@@ -122,9 +133,9 @@ function injectAuraContactStyles() {
     #contact h2 {
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
-      font-size: clamp(30px, 4.4vw, 50px);
+      font-size: clamp(28px, 4.2vw, 48px);
       line-height: 1.15;
-      margin: 16px 0 14px;
+      margin: 14px 0 12px;
       color: var(--cream);
     }
 
@@ -171,17 +182,17 @@ function injectAuraContactStyles() {
 
     #contact .contact__lead {
       color: rgba(245, 238, 231, 0.75);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 300;
-      line-height: 1.7;
-      margin: 0 0 32px;
-      max-width: 480px;
+      line-height: 1.65;
+      margin: 0 0 28px;
+      max-width: 460px;
     }
 
     #contact .info-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     #contact .info-row {
@@ -189,7 +200,7 @@ function injectAuraContactStyles() {
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding: 10px 12px;
+      padding: 8px 12px;
       margin-left: -12px;
       color: rgba(245, 238, 231, 0.85);
       text-decoration: none;
@@ -215,9 +226,9 @@ function injectAuraContactStyles() {
     }
 
     #contact .info-row svg {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 18px;
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
       margin-top: 3px;
       color: var(--sand);
       transition: transform 0.5s ease, color 0.5s ease;
@@ -231,7 +242,7 @@ function injectAuraContactStyles() {
 
     #contact .info-row__title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -240,7 +251,7 @@ function injectAuraContactStyles() {
     }
 
     #contact .info-row__value {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 300;
       line-height: 1.5;
       color: inherit;
@@ -268,9 +279,11 @@ function injectAuraContactStyles() {
       position: relative;
       overflow: hidden;
       width: 100%;
+      max-width: 480px;
+      justify-self: end;
       background: var(--card);
       border: 1px solid rgba(230, 194, 128, 0.16);
-      padding: 40px 36px;
+      padding: 30px 26px;
       opacity: 0;
       transform: translateY(24px);
       transition:
@@ -384,19 +397,20 @@ function injectAuraContactStyles() {
 
     #contact .field {
       position: relative;
-      margin-bottom: 26px;
+      margin-bottom: 18px;
     }
 
     #contact .field input,
     #contact .field textarea,
     #contact .field select {
+      display: block;
       width: 100%;
       background: transparent;
       border: 0;
       border-bottom: 1px solid rgba(197, 162, 142, 0.35);
       color: var(--cream);
-      padding: 18px 0 8px;
-      font: 300 16px 'Jost', sans-serif;
+      padding: 16px 0 6px;
+      font: 300 15px 'Jost', sans-serif;
       outline: none;
       border-radius: 0;
     }
@@ -417,16 +431,16 @@ function injectAuraContactStyles() {
     }
 
     #contact .field textarea {
-      min-height: 92px;
-      resize: vertical;
+      min-height: 70px;
+      resize: none;
     }
 
     #contact .field label {
       position: absolute;
       left: 0;
-      top: 18px;
+      top: 16px;
       color: var(--sand);
-      font: 400 14px 'Jost', sans-serif;
+      font: 400 13.5px 'Jost', sans-serif;
       letter-spacing: 0.08em;
       pointer-events: none;
       transition: transform 0.4s ease, color 0.4s ease, font-size 0.4s ease;
@@ -439,7 +453,7 @@ function injectAuraContactStyles() {
     #contact .field textarea:not(:placeholder-shown) + label,
     #contact .field select:focus + label,
     #contact .field select.has-value + label {
-      transform: translateY(-18px) scale(0.82);
+      transform: translateY(-16px) scale(0.82);
       color: var(--gold);
     }
 
@@ -489,15 +503,16 @@ function injectAuraContactStyles() {
       align-items: center;
       justify-content: center;
       gap: 10px;
-      min-width: 200px;
+      width: 100%;
+      margin-top: 6px;
       border: none;
       cursor: pointer;
       font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      padding: 15px 32px;
+      padding: 14px 28px;
       color: var(--black);
       background: linear-gradient(135deg, var(--gold), var(--sand));
       transition: transform 0.35s ease, box-shadow 0.45s ease, opacity 0.35s ease;
@@ -562,7 +577,7 @@ function injectAuraContactStyles() {
     }
 
     #contact .thank-you {
-      padding: 24px 0;
+      padding: 20px 0;
       opacity: 0;
       transform: translateY(10px);
       transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -582,28 +597,28 @@ function injectAuraContactStyles() {
       align-items: center;
       gap: 8px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     #contact .thank-you h3 {
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
-      font-size: clamp(24px, 3vw, 32px);
+      font-size: clamp(22px, 3vw, 28px);
       color: var(--cream);
-      margin: 0 0 12px;
+      margin: 0 0 10px;
     }
 
     #contact .thank-you p {
       color: rgba(245, 238, 231, 0.78);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 300;
-      line-height: 1.7;
-      margin: 0 0 24px;
+      line-height: 1.65;
+      margin: 0 0 20px;
     }
 
     #contact .reset-link {
@@ -637,34 +652,43 @@ function injectAuraContactStyles() {
     @media (max-width: 960px) {
       #contact .contact__grid {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 32px;
+      }
+
+      #contact .form-card {
+        max-width: 520px;
+        justify-self: center;
       }
     }
 
     @media (max-width: 640px) {
       #contact.contact {
-        padding: 72px 4.5%;
+        padding: 64px 20px;
       }
       #contact .form-card {
-        padding: 28px 20px;
+        max-width: 100%;
+        padding: 22px 18px;
       }
       #contact .field {
-        margin-bottom: 24px;
+        margin-bottom: 15px;
       }
       #contact .field input,
       #contact .field textarea,
       #contact .field select {
         font-size: 16px;
-        padding: 18px 0 8px;
+        padding: 15px 0 6px;
+      }
+      #contact .field textarea {
+        min-height: 62px;
       }
       #contact .field label {
-        font-size: 14px;
+        font-size: 13px;
+        top: 15px;
       }
       #contact .submit-btn {
         width: 100%;
-        min-width: 0;
-        padding: 15px 24px;
-        font-size: 12px;
+        padding: 13px 20px;
+        font-size: 11.5px;
       }
     }
 
