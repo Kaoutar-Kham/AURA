@@ -3,12 +3,12 @@ import { AURA_GALLERY } from "../data/gallery.js";
 
 // Entry offsets used for directional tile entrance animations
 const FROM = [
-  [-48, 0],
-  [0, 48],
-  [48, 0],
-  [0, -48],
-  [-36, 36],
-  [36, -36],
+  [-32, 0],
+  [0, 32],
+  [32, 0],
+  [0, -32],
+  [-24, 24],
+  [24, -24],
 ];
 
 // Words displayed in the horizontal marquee band below the mosaic
@@ -53,9 +53,9 @@ function injectAuraGalleryStyles(s8TileClass) {
       --cream: #F5EEE7;
 
       position: relative;
-      overflow: hidden;
+      overflow-x: clip;
       background: linear-gradient(180deg, var(--black) 0%, var(--espresso) 50%, var(--black) 100%);
-      padding: 120px 6%;
+      padding: 96px 6%;
       color: var(--cream);
       font-family: 'Jost', sans-serif;
     }
@@ -65,7 +65,7 @@ function injectAuraGalleryStyles(s8TileClass) {
       position: absolute;
       top: -200px;
       left: 50%;
-      width: 900px;
+      width: min(900px, 100vw);
       height: 600px;
       transform: translateX(-50%);
       background: radial-gradient(ellipse at center, rgba(230,194,128,0.09), transparent 70%);
@@ -75,22 +75,22 @@ function injectAuraGalleryStyles(s8TileClass) {
     #gallery .gallery__inner {
       position: relative;
       z-index: 1;
-      max-width: 1300px;
+      max-width: 1240px;
       margin: 0 auto;
     }
 
     #gallery .gallery__head {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 64px;
+      max-width: 680px;
+      margin: 0 auto 52px;
     }
 
     #gallery .label {
       display: inline-block;
       font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--sand);
     }
@@ -98,9 +98,9 @@ function injectAuraGalleryStyles(s8TileClass) {
     #gallery h2 {
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
-      font-size: clamp(34px, 5vw, 56px);
+      font-size: clamp(28px, 4.2vw, 48px);
       line-height: 1.15;
-      margin: 18px 0;
+      margin: 14px 0;
       color: var(--cream);
     }
 
@@ -113,16 +113,16 @@ function injectAuraGalleryStyles(s8TileClass) {
 
     #gallery .gallery__head p {
       color: rgba(245, 238, 231, 0.72);
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 300;
-      line-height: 1.7;
+      line-height: 1.65;
       margin: 0;
     }
 
     #gallery .mosaic {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
       grid-auto-flow: dense;
     }
 
@@ -138,9 +138,9 @@ function injectAuraGalleryStyles(s8TileClass) {
       transform: translate3d(calc(var(--x, 0) * 1px), calc(var(--y, 0) * 1px), 0);
       opacity: 0;
       transition:
-        opacity 0.9s ease calc(var(--i, 0) * 0.04s),
-        transform 1s cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--i, 0) * 0.04s),
-        border-color 0.5s ease;
+        opacity 0.75s ease calc(var(--i, 0) * 0.03s),
+        transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--i, 0) * 0.03s),
+        border-color 0.4s ease;
     }
 
     #gallery .mosaic.visible .tile {
@@ -151,7 +151,7 @@ function injectAuraGalleryStyles(s8TileClass) {
     #gallery .tile--vertical {
       grid-row: span 2;
       aspect-ratio: auto;
-      min-height: 360px;
+      min-height: 340px;
     }
 
     #gallery .tile--horizontal {
@@ -168,8 +168,8 @@ function injectAuraGalleryStyles(s8TileClass) {
       position: absolute;
       left: 0;
       right: 0;
-      top: -8%;
-      height: 116%;
+      top: -6%;
+      height: 112%;
       transform: translate3d(0, var(--py, 0px), 0);
       will-change: transform;
     }
@@ -180,7 +180,7 @@ function injectAuraGalleryStyles(s8TileClass) {
       object-fit: cover;
       display: block;
       filter: sepia(0.15) brightness(0.86);
-      transition: transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.6s ease;
+      transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.5s ease;
     }
 
     #gallery .tile:hover {
@@ -188,19 +188,19 @@ function injectAuraGalleryStyles(s8TileClass) {
     }
 
     #gallery .tile:hover img {
-      transform: scale(1.06);
+      transform: scale(1.05);
       filter: sepia(0.05) brightness(0.98);
     }
 
     #gallery .tile::before {
       content: "";
       position: absolute;
-      inset: 14px;
+      inset: 12px;
       z-index: 3;
       border: 1px solid var(--gold);
       opacity: 0;
       transform: scale(1.04);
-      transition: opacity 0.7s ease, transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition: opacity 0.6s ease, transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
       pointer-events: none;
     }
 
@@ -210,17 +210,17 @@ function injectAuraGalleryStyles(s8TileClass) {
     }
 
     #gallery .marquee {
-      margin-top: 80px;
+      margin-top: 64px;
       overflow: hidden;
       border-top: 1px solid var(--card);
       border-bottom: 1px solid var(--card);
-      padding: 26px 0;
+      padding: 20px 0;
     }
 
     #gallery .marquee__track {
       display: flex;
       align-items: center;
-      gap: 40px;
+      gap: 32px;
       width: max-content;
       animation: auraMarquee 45s linear infinite;
     }
@@ -228,13 +228,13 @@ function injectAuraGalleryStyles(s8TileClass) {
     #gallery .marquee span {
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
-      font-size: clamp(34px, 6vw, 80px);
+      font-size: clamp(24px, 4.8vw, 64px);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: transparent;
       -webkit-text-stroke: 1px var(--sand);
       white-space: nowrap;
-      transition: color 0.6s ease;
+      transition: color 0.5s ease;
     }
 
     #gallery .marquee span:hover {
@@ -244,7 +244,7 @@ function injectAuraGalleryStyles(s8TileClass) {
 
     #gallery .marquee i {
       font-style: normal;
-      font-size: 40px;
+      font-size: 28px;
       color: var(--gold-deep);
     }
 
@@ -255,21 +255,21 @@ function injectAuraGalleryStyles(s8TileClass) {
 
     #gallery .gallery__foot {
       text-align: center;
-      margin-top: 64px;
+      margin-top: 48px;
     }
 
     #gallery .btn {
       display: inline-block;
       font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       text-decoration: none;
-      padding: 16px 36px;
+      padding: 14px 30px;
       color: var(--black);
       background: linear-gradient(135deg, var(--gold), var(--sand));
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
 
     #gallery .btn:hover {
@@ -282,23 +282,23 @@ function injectAuraGalleryStyles(s8TileClass) {
       top: 0;
       left: 0;
       z-index: 50;
-      width: 92px;
-      height: 92px;
-      margin: -46px 0 0 -46px;
+      width: 86px;
+      height: 86px;
+      margin: -43px 0 0 -43px;
       border: 1px solid var(--gold);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.25em;
+      font-size: 10px;
+      letter-spacing: 0.22em;
       color: var(--gold);
       background: rgba(11, 11, 11, 0.45);
       backdrop-filter: blur(4px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
       will-change: transform;
     }
 
@@ -308,11 +308,11 @@ function injectAuraGalleryStyles(s8TileClass) {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(11, 11, 11, 0.92);
+      background: rgba(11, 11, 11, 0.94);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
     }
 
     #gallery .lightbox[hidden] { display: none; }
@@ -329,13 +329,13 @@ function injectAuraGalleryStyles(s8TileClass) {
 
     #gallery .lightbox__box img {
       max-width: 100%;
-      max-height: 78vh;
+      max-height: 76vh;
       object-fit: contain;
       border: 1px solid var(--card);
     }
 
     #gallery .lightbox__caption {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--sand);
       margin: 0;
       text-align: center;
@@ -349,25 +349,26 @@ function injectAuraGalleryStyles(s8TileClass) {
       background: var(--espresso);
       color: var(--gold);
       border: 1px solid var(--gold-deep);
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       cursor: pointer;
-      font-size: 20px;
+      font-size: 18px;
+      z-index: 95;
     }
 
     #gallery .lightbox__close {
-      top: 24px;
-      right: 24px;
+      top: 18px;
+      right: 18px;
       transform: none;
     }
 
-    #gallery .lightbox__prev { left: 24px; }
-    #gallery .lightbox__next { right: 24px; }
+    #gallery .lightbox__prev { left: 18px; }
+    #gallery .lightbox__next { right: 18px; }
 
     #gallery .reveal {
       opacity: 0;
-      transform: translateY(36px);
-      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
     #gallery .reveal.visible {
@@ -385,17 +386,33 @@ function injectAuraGalleryStyles(s8TileClass) {
 
     @media (max-width: 1000px) {
       #gallery .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      #gallery .marquee { margin-top: 56px; padding: 18px 0; }
+      #gallery .marquee { margin-top: 48px; padding: 16px 0; }
     }
 
     @media (max-width: 640px) {
-      #gallery.gallery { padding: 80px 5%; }
-      #gallery .mosaic { grid-template-columns: 1fr; }
+      #gallery.gallery { padding: 64px 4.5%; }
+      #gallery .gallery__head { margin-bottom: 36px; }
+      #gallery .mosaic { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      #gallery .tile {
+        --x: 0;
+        --y: 0;
+        transform: none;
+        aspect-ratio: 4 / 3;
+      }
+      #gallery .mosaic.visible .tile { transform: none; }
       #gallery .tile--horizontal { grid-column: auto; aspect-ratio: 4 / 3; }
-      #gallery .tile--vertical { grid-row: auto; aspect-ratio: 3 / 4; min-height: 0; }
-      #gallery .tile.${s8TileClass} { aspect-ratio: 5 / 6; }
-      #gallery .lightbox__prev { left: 10px; }
-      #gallery .lightbox__next { right: 10px; }
+      #gallery .tile--vertical { grid-row: auto; aspect-ratio: 4 / 3; min-height: 0; }
+      #gallery .tile.${s8TileClass} { aspect-ratio: 4 / 3; }
+      #gallery .tile__p { top: 0; height: 100%; transform: none; }
+      #gallery .marquee { margin-top: 40px; padding: 14px 0; }
+      #gallery .marquee__track { gap: 22px; }
+      #gallery .marquee span { font-size: 22px; }
+      #gallery .marquee i { font-size: 20px; }
+      #gallery .gallery__foot { margin-top: 36px; }
+      #gallery .btn { padding: 12px 24px; }
+      #gallery .lightbox__close { top: 12px; right: 12px; width: 36px; height: 36px; }
+      #gallery .lightbox__prev { left: 8px; width: 34px; height: 34px; }
+      #gallery .lightbox__next { right: 8px; width: 34px; height: 34px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -430,7 +447,7 @@ function renderTile(img, index) {
       aria-label="Open image ${index + 1}"
     >
       <span class="tile__p">
-        <img src="${escapeHtml(src)}" alt="${escapeHtml(img.alt || "")}" loading="lazy" />
+        <img src="${escapeHtml(src)}" alt="${escapeHtml(img.alt || "")}" loading="eager" />
       </span>
     </button>
   `;
@@ -499,8 +516,9 @@ export function initGallery(images) {
 
   const tiles = Array.from(section.querySelectorAll(".tile"));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobile = window.matchMedia("(max-width: 640px)").matches;
 
-  if (!reduce) {
+  if (!reduce && !isMobile) {
     const layers = Array.from(section.querySelectorAll(".tile__p"));
     let ticking = false;
 
@@ -509,7 +527,7 @@ export function initGallery(images) {
       layers.forEach((layer) => {
         const r = layer.parentElement.getBoundingClientRect();
         if (r.bottom < -100 || r.top > vh + 100) return;
-        const offset = ((r.top + r.height / 2 - vh / 2) / vh) * -28;
+        const offset = ((r.top + r.height / 2 - vh / 2) / vh) * -22;
         layer.style.setProperty("--py", `${offset.toFixed(1)}px`);
       });
       ticking = false;
@@ -572,8 +590,12 @@ export function initGallery(images) {
   }
 
   const targets = section.querySelectorAll(".reveal, .mosaic");
-  if (reduce || !("IntersectionObserver" in window)) {
+  const revealAll = () => {
     targets.forEach((el) => el.classList.add("visible"));
+  };
+
+  if (reduce || isMobile || !("IntersectionObserver" in window)) {
+    revealAll();
   } else {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -584,9 +606,19 @@ export function initGallery(images) {
           }
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.01, rootMargin: "80px 0px" },
     );
     targets.forEach((el) => observer.observe(el));
+
+    // Safety net in case fast scrolling skips observer callback
+    setTimeout(() => {
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) {
+          el.classList.add("visible");
+        }
+      });
+    }, 600);
   }
 
   // Lightbox preview interactions
