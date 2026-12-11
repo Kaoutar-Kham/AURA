@@ -63,9 +63,9 @@ function injectAuraContactStyles() {
       --error: #b5524a;
 
       position: relative;
-      overflow: hidden;
+      overflow-x: clip;
       background: linear-gradient(180deg, var(--black) 0%, var(--espresso) 50%, var(--black) 100%);
-      padding: 120px 6%;
+      padding: 110px 6%;
       color: var(--cream);
       font-family: 'Jost', sans-serif;
       border-top: 1px solid var(--card);
@@ -75,11 +75,10 @@ function injectAuraContactStyles() {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 800px;
-      height: 800px;
-      margin: -400px 0 0 -400px;
+      width: min(800px, 120vw);
+      height: min(800px, 120vw);
+      transform: translate3d(calc(-50% + var(--gx, 0px)), calc(-50% + var(--gy, 0px)), 0);
       background: radial-gradient(circle, rgba(230, 194, 128, 0.1), transparent 65%);
-      transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
       animation: auraFxBreath 9s ease-in-out infinite;
       pointer-events: none;
       z-index: 0;
@@ -94,14 +93,14 @@ function injectAuraContactStyles() {
     #contact .contact__inner {
       position: relative;
       z-index: 1;
-      max-width: 1240px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
     #contact .contact__grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
-      gap: 56px;
+      gap: 52px;
       align-items: start;
     }
 
@@ -113,9 +112,9 @@ function injectAuraContactStyles() {
     #contact .label {
       display: inline-block;
       font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--sand);
     }
@@ -123,9 +122,9 @@ function injectAuraContactStyles() {
     #contact h2 {
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
-      font-size: clamp(34px, 4.6vw, 54px);
+      font-size: clamp(30px, 4.4vw, 50px);
       line-height: 1.15;
-      margin: 18px 0 16px;
+      margin: 16px 0 14px;
       color: var(--cream);
     }
 
@@ -172,17 +171,17 @@ function injectAuraContactStyles() {
 
     #contact .contact__lead {
       color: rgba(245, 238, 231, 0.75);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 300;
       line-height: 1.7;
-      margin: 0 0 36px;
+      margin: 0 0 32px;
       max-width: 480px;
     }
 
     #contact .info-list {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     #contact .info-row {
@@ -268,14 +267,15 @@ function injectAuraContactStyles() {
     #contact .form-card {
       position: relative;
       overflow: hidden;
+      width: 100%;
       background: var(--card);
       border: 1px solid rgba(230, 194, 128, 0.16);
-      padding: 44px 38px;
+      padding: 40px 36px;
       opacity: 0;
-      transform: translateX(40px) scale(0.97);
+      transform: translateY(24px);
       transition:
-        opacity 1s ease 0.2s,
-        transform 1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s,
+        opacity 0.9s ease 0.2s,
+        transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s,
         box-shadow 0.5s ease;
     }
 
@@ -384,7 +384,7 @@ function injectAuraContactStyles() {
 
     #contact .field {
       position: relative;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     #contact .field input,
@@ -417,7 +417,7 @@ function injectAuraContactStyles() {
     }
 
     #contact .field textarea {
-      min-height: 96px;
+      min-height: 92px;
       resize: vertical;
     }
 
@@ -439,7 +439,7 @@ function injectAuraContactStyles() {
     #contact .field textarea:not(:placeholder-shown) + label,
     #contact .field select:focus + label,
     #contact .field select.has-value + label {
-      transform: translateY(-18px) scale(0.8);
+      transform: translateY(-18px) scale(0.82);
       color: var(--gold);
     }
 
@@ -489,7 +489,7 @@ function injectAuraContactStyles() {
       align-items: center;
       justify-content: center;
       gap: 10px;
-      min-width: 210px;
+      min-width: 200px;
       border: none;
       cursor: pointer;
       font-family: 'Montserrat', sans-serif;
@@ -497,7 +497,7 @@ function injectAuraContactStyles() {
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      padding: 16px 34px;
+      padding: 15px 32px;
       color: var(--black);
       background: linear-gradient(135deg, var(--gold), var(--sand));
       transition: transform 0.35s ease, box-shadow 0.45s ease, opacity 0.35s ease;
@@ -623,7 +623,7 @@ function injectAuraContactStyles() {
     #contact .reveal,
     #contact [data-fx] {
       opacity: 0;
-      transform: translateY(26px);
+      transform: translateY(22px);
       transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
       transition-delay: calc(var(--d, 0) * 1s);
     }
@@ -637,16 +637,34 @@ function injectAuraContactStyles() {
     @media (max-width: 960px) {
       #contact .contact__grid {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 36px;
       }
     }
 
     @media (max-width: 640px) {
       #contact.contact {
-        padding: 84px 5%;
+        padding: 72px 4.5%;
       }
       #contact .form-card {
-        padding: 30px 22px;
+        padding: 28px 20px;
+      }
+      #contact .field {
+        margin-bottom: 24px;
+      }
+      #contact .field input,
+      #contact .field textarea,
+      #contact .field select {
+        font-size: 16px;
+        padding: 18px 0 8px;
+      }
+      #contact .field label {
+        font-size: 14px;
+      }
+      #contact .submit-btn {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 24px;
+        font-size: 12px;
       }
     }
 
@@ -679,7 +697,7 @@ function injectAuraContactStyles() {
         animation: none !important;
       }
       #contact .fx-glow {
-        transform: none;
+        transform: translate3d(-50%, -50%, 0);
       }
     }
   `;
@@ -860,7 +878,7 @@ export function initContact(onSubmitRequest) {
             }
           });
         },
-        { threshold: 0.2 },
+        { threshold: 0.1 },
       );
       io.observe(section);
     }
