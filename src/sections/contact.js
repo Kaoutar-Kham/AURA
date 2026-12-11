@@ -192,7 +192,7 @@ function injectAuraContactStyles() {
     #contact .info-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     #contact .info-row {
@@ -200,7 +200,7 @@ function injectAuraContactStyles() {
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding: 8px 12px;
+      padding: 6px 12px;
       margin-left: -12px;
       color: rgba(245, 238, 231, 0.85);
       text-decoration: none;
@@ -211,9 +211,9 @@ function injectAuraContactStyles() {
       content: "";
       position: absolute;
       left: 0;
-      top: 0;
+      top: 6px;
+      bottom: 6px;
       width: 1px;
-      height: 100%;
       background: var(--gold-deep);
       transform: scaleY(0);
       transform-origin: top;
