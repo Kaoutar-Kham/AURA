@@ -5,17 +5,17 @@ export function renderNavbar() {
     style.textContent = `
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 80px;
+        scroll-padding-top: 72px;
       }
 
-      .nav {
+      #navbar.nav {
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
         z-index: 100;
-        height: 80px;
-        padding: 0 48px;
+        height: 72px;
+        padding: 0 36px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -23,33 +23,33 @@ export function renderNavbar() {
         transition: background 0.4s, height 0.4s, backdrop-filter 0.4s;
       }
 
-      .nav.scrolled {
-        height: 68px;
-        background: rgba(11, 11, 11, 0.85);
+      #navbar.nav.scrolled {
+        height: 62px;
+        background: rgba(11, 11, 11, 0.88);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
       }
 
-      .logo {
+      #navbar .logo {
         font-family: 'Montserrat', 'Jost', sans-serif;
-        font-weight: 300;
-        font-size: 22px;
+        font-weight: 400;
+        font-size: 19px;
         letter-spacing: 0.2em;
         color: #F3EBDD;
         text-decoration: none;
       }
 
-      .links {
+      #navbar .links {
         display: flex;
-        gap: 36px;
+        gap: 32px;
       }
 
-      .links a {
+      #navbar .links a {
         position: relative;
         font-family: 'Montserrat', 'Jost', sans-serif;
-        font-size: 14px;
+        font-size: 12px;
         font-weight: 500;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
         color: #F3EBDD;
         text-decoration: none;
@@ -57,7 +57,7 @@ export function renderNavbar() {
         transition: color 0.3s;
       }
 
-      .links a::after {
+      #navbar .links a::after {
         content: "";
         position: absolute;
         left: 0;
@@ -70,28 +70,28 @@ export function renderNavbar() {
         transition: transform 0.3s ease;
       }
 
-      .links a:hover,
-      .links a.active {
+      #navbar .links a:hover,
+      #navbar .links a.active {
         color: #E6C280;
       }
 
-      .links a:hover::after,
-      .links a.active::after {
+      #navbar .links a:hover::after,
+      #navbar .links a.active::after {
         transform: scaleX(1);
       }
 
-      .nav-cta {
+      #navbar .nav-cta {
         position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 11px 26px;
+        padding: 9px 20px;
         border: 1px solid #E6C280;
         border-radius: 0;
         background: transparent;
         color: #E6C280;
         font-family: 'Jost', 'Montserrat', sans-serif;
-        font-size: 13px;
+        font-size: 11px;
         font-weight: 500;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -100,7 +100,7 @@ export function renderNavbar() {
         transition: color 0.4s ease;
       }
 
-      .nav-cta::before {
+      #navbar .nav-cta::before {
         content: '';
         position: absolute;
         inset: 0;
@@ -110,30 +110,30 @@ export function renderNavbar() {
         z-index: 0;
       }
 
-      .nav-cta span {
+      #navbar .nav-cta span {
         position: relative;
         z-index: 1;
       }
 
-      .nav-cta:hover {
+      #navbar .nav-cta:hover {
         color: #25211D;
       }
 
-      .nav-cta:hover::before {
+      #navbar .nav-cta:hover::before {
         transform: translateX(0);
       }
 
-      .burger {
+      #navbar .burger {
         display: none;
         background: none;
         border: 0;
         cursor: pointer;
-        width: 28px;
+        width: 26px;
         height: 18px;
         position: relative;
       }
 
-      .burger span {
+      #navbar .burger span {
         position: absolute;
         left: 0;
         width: 100%;
@@ -142,61 +142,72 @@ export function renderNavbar() {
         transition: 0.3s;
       }
 
-      .burger span:first-child {
+      #navbar .burger span:first-child {
         top: 4px;
       }
 
-      .burger span:last-child {
+      #navbar .burger span:last-child {
         bottom: 4px;
       }
 
-      .burger.open span:first-child {
+      #navbar .burger.open span:first-child {
         top: 8px;
         transform: rotate(45deg);
       }
 
-      .burger.open span:last-child {
+      #navbar .burger.open span:last-child {
         bottom: 8px;
         transform: rotate(-45deg);
       }
 
       /* Mobile */
       @media (max-width: 900px) {
-        .nav {
-          padding: 0 24px;
+        #navbar.nav {
+          height: 64px;
+          padding: 0 20px;
         }
 
-        .nav-cta {
+        #navbar.nav.scrolled {
+          height: 58px;
+        }
+
+        #navbar .logo {
+          font-size: 16px;
+          letter-spacing: 0.18em;
+        }
+
+        #navbar .nav-cta {
           display: none;
         }
 
-        .burger {
+        #navbar .burger {
           display: block;
           z-index: 101;
         }
 
-        .links {
+        #navbar .links {
           position: fixed;
           inset: 0;
           background: #0B0B0B;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 28px;
+          gap: 20px;
           opacity: 0;
           pointer-events: none;
-          transform: translateY(-10px);
+          transform: translateY(-8px);
           transition: opacity 0.3s, transform 0.3s;
         }
 
-        .links.open {
+        #navbar .links.open {
           opacity: 1;
           pointer-events: auto;
           transform: none;
         }
 
-        .links a {
-          font-size: 28px;
+        #navbar .links a {
+          font-size: 15px;
+          letter-spacing: 0.14em;
         }
       }
     `;
@@ -281,7 +292,7 @@ export function initNavbar() {
       const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
-        const navHeight = navbar.offsetHeight || 80;
+        const navHeight = navbar.offsetHeight || 72;
         const top =
           target.getBoundingClientRect().top + window.scrollY - navHeight;
         window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
