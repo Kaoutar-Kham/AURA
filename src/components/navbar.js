@@ -3,9 +3,18 @@ export function renderNavbar() {
     const style = document.createElement("style");
     style.id = "aura-navbar-style";
     style.textContent = `
+      html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
       html {
         scroll-behavior: smooth;
         scroll-padding-top: 72px;
+      }
+
+      body.menu-open {
+        overflow: hidden;
       }
 
       #navbar.nav {
@@ -162,6 +171,10 @@ export function renderNavbar() {
 
       /* Mobile */
       @media (max-width: 900px) {
+        html {
+          scroll-padding-top: 64px;
+        }
+
         #navbar.nav {
           height: 64px;
           padding: 0 20px;
@@ -174,6 +187,7 @@ export function renderNavbar() {
         #navbar .logo {
           font-size: 16px;
           letter-spacing: 0.18em;
+          z-index: 102;
         }
 
         #navbar .nav-cta {
@@ -182,12 +196,15 @@ export function renderNavbar() {
 
         #navbar .burger {
           display: block;
-          z-index: 101;
+          z-index: 102;
         }
 
         #navbar .links {
           position: fixed;
           inset: 0;
+          width: 100vw;
+          height: 100dvh;
+          z-index: 101;
           background: #0B0B0B;
           flex-direction: column;
           align-items: center;
@@ -266,23 +283,23 @@ export function initNavbar() {
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
 
-  const closeMenu = () => {
+  const setMenuState = (open) => {
     if (!burger || !linksContainer) return;
-    burger.classList.remove("open");
-    linksContainer.classList.remove("open");
-    burger.setAttribute("aria-expanded", "false");
+    burger.classList.toggle("open", open);
+    linksContainer.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("menu-open", open);
   };
 
   if (burger && linksContainer) {
     burger.addEventListener("click", () => {
-      const isOpen = linksContainer.classList.toggle("open");
-      burger.classList.toggle("open", isOpen);
-      burger.setAttribute("aria-expanded", String(isOpen));
+      const isOpen = !linksContainer.classList.contains("open");
+      setMenuState(isOpen);
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && linksContainer.classList.contains("open")) {
-        closeMenu();
+        setMenuState(false);
       }
     });
   }
@@ -305,12 +322,12 @@ export function initNavbar() {
       scrollToHash(link.getAttribute("href"), e);
       navAnchors.forEach((a) => a.classList.remove("active"));
       link.classList.add("active");
-      closeMenu();
+      setMenuState(false);
     });
   });
 
   ctaLink?.addEventListener("click", (e) => {
     scrollToHash(ctaLink.getAttribute("href"), e);
-    closeMenu();
+    setMenuState(false);
   });
 }
